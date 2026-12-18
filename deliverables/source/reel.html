@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts_local.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#050806}
+body{font-family:'Poppins','Noto Color Emoji',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.emoji{font-family:'Noto Color Emoji';font-style:normal;font-weight:400}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:-40px;
+ background:
+  radial-gradient(ellipse 70% 38% at 50% 40%, rgba(70,160,30,.30), rgba(0,0,0,0) 70%),
+  radial-gradient(ellipse 90% 30% at 50% 100%, rgba(60,140,20,.35), rgba(0,0,0,0) 70%),
+  radial-gradient(ellipse 60% 25% at 100% 0%, rgba(60,140,20,.18), rgba(0,0,0,0) 70%),
+  linear-gradient(180deg,#07120a 0%,#030604 45%,#06140a 100%)}
+#grid{position:absolute;inset:0;opacity:.07;
+ background-image:linear-gradient(rgba(140,255,80,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(140,255,80,.6) 1px,transparent 1px);
+ background-size:72px 72px;
+ -webkit-mask-image:radial-gradient(ellipse 70% 50% at 50% 45%,#000 30%,transparent 80%)}
+.streak{position:absolute;height:5px;border-radius:5px;
+ background:linear-gradient(90deg,rgba(120,255,40,0),#8bff3a 60%,#d8ff9a);
+ box-shadow:0 0 18px #6bff1f,0 0 40px rgba(107,255,31,.6);transform-origin:left center}
+.streak.thin{height:3px;opacity:.55}
+.dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#9dff5a;box-shadow:0 0 12px #7dff2f}
+#flash{position:absolute;inset:0;background:#ff4b5c;opacity:0;pointer-events:none}
+.scene{position:absolute;inset:0;opacity:0}
+.el{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;text-align:center;will-change:transform,opacity}
+.green{color:#7dff2f;text-shadow:0 0 28px rgba(125,255,47,.55)}
+.red{color:#ff4b5c;text-shadow:0 0 34px rgba(255,75,92,.6)}
+.small{font-size:42px;font-weight:700;letter-spacing:.2px}
+.sub{font-size:52px;font-weight:700}
+.huge{font-size:150px;font-weight:900;letter-spacing:-2px;line-height:1}
+.box{border-radius:30px;background:rgba(10,18,10,.85);display:flex;align-items:baseline;justify-content:center;gap:26px}
+.box.red{border:3px solid #ff4b5c;box-shadow:0 0 40px rgba(255,75,92,.45),inset 0 0 40px rgba(255,75,92,.12);text-shadow:none}
+.box.green{border:3px solid #7dff2f;box-shadow:0 0 44px rgba(125,255,47,.5),inset 0 0 40px rgba(125,255,47,.10);text-shadow:none}
+.num{font-family:'Exo 2';font-style:italic;font-weight:900;line-height:1}
+.cur{font-size:58px;font-weight:800;color:#fff}
+/* logo */
+.logo{display:flex;align-items:center;gap:18px}
+.logo .word{font-family:'Exo 2';font-style:italic;font-weight:900;letter-spacing:1px;color:#fff;line-height:1}
+.logo .word b{color:#7dff2f;font-weight:900}
+.tag{font-family:'Exo 2';font-style:italic;font-weight:800;letter-spacing:9px;color:#b9c2b6}
+/* cards */
+.card{width:950px;height:150px;border-radius:26px;border:2.5px solid rgba(125,255,47,.45);
+ background:linear-gradient(180deg,rgba(18,30,16,.92),rgba(8,14,8,.92));
+ box-shadow:0 0 26px rgba(125,255,47,.18);display:flex;align-items:center;padding:0 44px;gap:34px}
+.badge{width:74px;height:74px;border-radius:50%;background:#7dff2f;color:#061006;display:flex;align-items:center;justify-content:center;
+ font-family:'Exo 2';font-style:italic;font-weight:900;font-size:46px;box-shadow:0 0 22px rgba(125,255,47,.7);flex:none}
+.card .t{font-size:52px;font-weight:700}
+.prow{width:950px;height:142px;border-radius:24px;border:2.5px solid rgba(125,255,47,.45);
+ background:linear-gradient(180deg,rgba(18,30,16,.92),rgba(8,14,8,.92));box-shadow:0 0 24px rgba(125,255,47,.16);
+ display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+.prow .name{font-size:54px;font-weight:700}
+.prow .price{display:flex;align-items:baseline;gap:14px}
+.prow .price .num{font-size:86px;color:#7dff2f;text-shadow:0 0 22px rgba(125,255,47,.5)}
+.prow .price .cur{font-size:40px;color:#dfe8dc}
+.prow.hot{border-color:#7dff2f;box-shadow:0 0 36px rgba(125,255,47,.4)}
+.pill{font-size:30px;font-weight:800;color:#061006;background:#7dff2f;border-radius:40px;padding:6px 20px;margin-left:22px;letter-spacing:.5px}
+</style></head>
+<body><div id="stage">
+ <div id="bg"></div><div id="grid"></div>
+ <div id="fx"></div>
+
+ <!-- S1 hook -->
+ <div class="scene" id="s1">
+  <div class="el" id="s1a" style="top:610px"><span class="sub" style="font-size:66px;font-weight:800">Want to play <span class="green">PS5</span>?</span></div>
+  <div class="el" id="s1b" style="top:730px"><span class="huge red" style="font-size:132px">DON'T BUY IT!</span></div>
+  <div class="el" id="s1c" style="top:930px"><span class="emoji" style="font-size:150px">✋</span></div>
+ </div>
+
+ <!-- S2 pain -->
+ <div class="scene" id="s2">
+  <div class="el" id="s2a" style="top:618px"><span class="small">Buying the console + games</span></div>
+  <div class="el" id="s2b" style="top:720px"><div class="box red" style="width:900px;height:250px;align-items:center">
+    <span class="num red" style="font-size:190px;color:#ff4b5c;text-shadow:0 0 34px rgba(255,75,92,.6)">200+</span><span class="cur" style="color:#ff8a95">OMR</span></div></div>
+  <div class="el" id="s2c" style="top:1040px"><span class="sub">…and how often do you play? <span class="emoji">🤔</span></span></div>
+ </div>
+
+ <!-- S3 offer -->
+ <div class="scene" id="s3">
+  <div class="el" id="s3a" style="top:530px"><span class="small">A full weekend with</span></div>
+  <div class="el" id="s3b" style="top:620px"><div class="logo" id="logo3"></div></div>
+  <div class="el" id="s3c" style="top:790px"><div class="box green" style="width:900px;height:270px;align-items:center">
+    <span class="num green" style="font-size:230px;color:#7dff2f;text-shadow:0 0 40px rgba(125,255,47,.6)">15</span><span class="cur">OMR</span></div></div>
+  <div class="el" id="s3d" style="top:1120px"><span class="sub" style="font-size:62px;font-weight:800">That's it <span class="emoji">✅</span></span></div>
+ </div>
+
+ <!-- S4 how -->
+ <div class="scene" id="s4">
+  <div class="el" id="s4t" style="top:400px"><span style="font-size:96px;font-weight:900">How? <span class="emoji">👇</span></span></div>
+  <div class="el" id="s4_1" style="top:620px"><div class="card"><div class="badge">1</div><div class="t">Message us on WhatsApp</div></div></div>
+  <div class="el" id="s4_2" style="top:840px"><div class="card"><div class="badge">2</div><div class="t">Pick your plan</div></div></div>
+  <div class="el" id="s4_3" style="top:1060px"><div class="card"><div class="badge">3</div><div class="t">We deliver to your door <span class="emoji">🚚</span></div></div></div>
+  <div class="el" id="s4_4" style="top:1280px"><div class="card"><div class="badge">4</div><div class="t">Play! <span class="emoji">🎮</span></div></div></div>
+ </div>
+
+ <!-- S5 plans -->
+ <div class="scene" id="s5">
+  <div class="el" id="s5t" style="top:400px"><span style="font-size:96px;font-weight:900">Plans <span class="emoji">🔥</span></span></div>
+  <div class="el" id="s5_1" style="top:610px"><div class="prow"><span class="name">Half week</span><span class="price"><span class="num">12</span><span class="cur">OMR</span></span></div></div>
+  <div class="el" id="s5_2" style="top:810px"><div class="prow hot"><span class="name">Weekend</span><span class="price"><span class="num">15</span><span class="cur">OMR</span></span></div></div>
+  <div class="el" id="s5_3" style="top:1010px"><div class="prow"><span class="name">Week</span><span class="price"><span class="num">20</span><span class="cur">OMR</span></span></div></div>
+  <div class="el" id="s5_4" style="top:1210px"><div class="prow"><span class="name">Month</span><span class="price"><span class="num">55</span><span class="cur">OMR</span></span></div></div>
+  <div class="el" id="s5f" style="top:1400px"><span style="font-size:42px;font-weight:700;color:#e6eee3">Clean console + 2 controllers + delivery</span></div>
+ </div>
+
+ <!-- S6 end card -->
+ <div class="scene" id="s6">
+  <div class="el" id="s6a" style="top:440px;flex-direction:column;gap:18px"><div class="logo" id="logo6"></div><div class="tag" style="font-size:36px">WE DROP · YOU PLAY</div></div>
+  <div class="el" id="s6b" style="top:735px"><span style="font-size:92px;font-weight:900">Don't buy…</span></div>
+  <div class="el" id="s6c" style="top:845px"><span style="font-size:104px;font-weight:900"><span class="green">Rent &amp; play</span> <span class="emoji">😎</span></span></div>
+  <div class="el" id="s6d" style="top:1015px"><div style="width:950px;height:290px;border-radius:30px;border:2.5px solid rgba(125,255,47,.6);background:rgba(10,18,10,.88);box-shadow:0 0 44px rgba(125,255,47,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+    <span style="font-size:46px;font-weight:700">Book on WhatsApp</span>
+    <span style="display:flex;align-items:center;gap:30px"><svg width="96" height="96" viewBox="0 0 32 32"><path fill="#7dff2f" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.1 16 26.1zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.3 3.4.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.3-.3-.4-.6-.5z"/></svg>
+    <span class="num" style="font-size:132px">9197 8667</span></span></div></div>
+  <div class="el" id="s6e" style="top:1355px"><span style="font-size:44px;font-weight:700;color:#c9d3c6">@rent2play.om</span></div>
+ </div>
+
+ <div id="flash"></div>
+</div>
+<script>
+const W=1080,H=1920;
+// ---------- logo ----------
+function logoHTML(size){
+  const pin=size*1.25;
+  return `<svg width="${pin*0.8}" height="${pin}" viewBox="0 0 80 100">
+   <defs><linearGradient id="pg${size}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6ff5c"/><stop offset="1" stop-color="#3fcf12"/></linearGradient>
+   <filter id="gl${size}"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <path filter="url(#gl${size})" fill="url(#pg${size})" d="M40 2C19 2 4 17.5 4 37.5 4 63 40 98 40 98s36-35 36-60.5C76 17.5 61 2 40 2z"/>
+   <g fill="#0b160a" transform="translate(40 38)">
+    <path d="M-20 -9 Q-24 -9 -25 -4 L-28 10 Q-29 16 -24 16 Q-21 16 -18 11 L-15 7 H15 L18 11 Q21 16 24 16 Q29 16 28 10 L25 -4 Q24 -9 20 -9 Z"/>
+   </g>
+   <g fill="#a6ff5c" transform="translate(40 38)">
+    <rect x="-17" y="-2.2" width="10" height="4.4" rx="1"/><rect x="-14.2" y="-5" width="4.4" height="10" rx="1"/>
+    <circle cx="11" cy="-3" r="2.6"/><circle cx="16" cy="2" r="2.6"/>
+   </g></svg>
+   <span class="word" style="font-size:${size}px">RENT<b>2</b>PLAY</span>`;
+}
+document.getElementById('logo3').innerHTML=logoHTML(92);
+document.getElementById('logo6').innerHTML=logoHTML(118);
+
+// ---------- fx: streaks + dots ----------
+const fx=document.getElementById('fx');
+const streaks=[
+ {x:-60,y:330,len:520,ang:-24,thin:false,ph:0},
+ {x:-40,y:410,len:380,ang:-24,thin:true,ph:1.3},
+ {x:700,y:1610,len:520,ang:-24,thin:false,ph:2.1},
+ {x:760,y:1700,len:380,ang:-24,thin:true,ph:.7},
+ {x:880,y:220,len:220,ang:-24,thin:true,ph:2.8},
+ {x:-30,y:1500,len:240,ang:-24,thin:true,ph:1.9},
+];
+streaks.forEach(s=>{const d=document.createElement('div');d.className='streak'+(s.thin?' thin':'');d.style.width=s.len+'px';fx.appendChild(d);s.el=d});
+const dots=[];
+let seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='dot';fx.appendChild(d);dots.push({el:d,x:rnd()*W,y:rnd()*H,ph:rnd()*6.28,sp:.6+rnd()*1.2,s:.5+rnd()*.8})}
+
+// ---------- easing ----------
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const easeOut=t=>1-Math.pow(1-t,3);
+const easeIn=t=>t*t*t;
+const back=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+function pop(id,t,t0,dur=.38,from=.55){
+  const e=document.getElementById(id);const p=clamp((t-t0)/dur);
+  e.style.opacity=clamp(p*2.2);const s=from+(1-from)*back(p);
+  e.style.transform=`scale(${p<=0?from:s})`;
+}
+function slideUp(id,t,t0,dur=.35,dist=60){
+  const e=document.getElementById(id);const p=clamp((t-t0)/dur);
+  e.style.opacity=easeOut(p);e.style.transform=`translateY(${(1-easeOut(p))*dist}px)`;
+}
+function slideX(id,t,t0,dur=.35,dist=-120){
+  const e=document.getElementById(id);const p=clamp((t-t0)/dur);
+  e.style.opacity=easeOut(p);e.style.transform=`translateX(${(1-easeOut(p))*dist}px)`;
+}
+function scene(id,op,tx=0,sc=1){const e=document.getElementById(id);e.style.opacity=op;e.style.transform=`translateX(${tx}px) scale(${sc})`;}
+
+// ---------- timeline (seconds, matches original) ----------
+const T={s2:2.0,flash:4.22,s4:6.55,s5:9.95,s6:12.77,end:16.14};
+
+function render(t){
+  // background motion
+  document.getElementById('bg').style.transform=`translate(${Math.sin(t*.5)*14}px,${Math.cos(t*.4)*10}px) scale(${1.03+Math.sin(t*.3)*.01})`;
+  streaks.forEach(s=>{const k=(t*.35+s.ph)%3;const shift=Math.sin((t+s.ph)*.9)*26;
+    const a=s.thin?.55:.95;s.el.style.opacity=(a*(.65+.35*Math.sin(t*2.2+s.ph))).toFixed(3);
+    s.el.style.transform=`translate(${s.x+shift}px,${s.y-shift*.45}px) rotate(${s.ang}deg)`;});
+  dots.forEach(d=>{d.el.style.transform=`translate(${d.x+Math.sin(t*d.sp+d.ph)*12}px,${d.y-((t*14*d.sp)%60)}px) scale(${d.s})`;
+    d.el.style.opacity=(.25+.6*(.5+.5*Math.sin(t*d.sp*2+d.ph))).toFixed(3);});
+
+  // scene visibility
+  // S1: 0 -> 2.0 slides out left
+  const sw=clamp((t-T.s2)/.22);const swE=easeOut(sw);
+  scene('s1', t<T.s2+.25?1-sw:0, -swE*W);
+  // S2: slides in from right at 2.0, out at flash
+  scene('s2', t>=T.s2&&t<T.flash+.04?1:0, (1-swE)*W);
+  // S3: under the flash
+  const s3in=t>=T.flash&&t<T.s4+.3;
+  const x34=clamp((t-T.s4)/.3);
+  scene('s3', s3in?1-x34:0, 0, 1+x34*.06);
+  scene('s4', t>=T.s4&&t<T.s5+.3?(t<T.s5?clamp((t-T.s4)/.3):1-clamp((t-T.s5)/.3)):0, 0, t<T.s5?1.04-.04*clamp((t-T.s4)/.3):1+.06*clamp((t-T.s5)/.3));
+  scene('s5', t>=T.s5&&t<T.s6?clamp((t-T.s5)/.3):0, 0, 1.04-.04*clamp((t-T.s5)/.3));
+  scene('s6', t>=T.s6?1:0);
+
+  // flash
+  const f=document.getElementById('flash');
+  f.style.opacity = t<T.flash?0 : t<T.flash+.05 ? clamp((t-T.flash)/.05)*.92 : .92*(1-easeOut(clamp((t-T.flash-.05)/.45)));
+
+  // ---- S1 elements
+  slideUp('s1a',t,.05,.35);
+  pop('s1b',t,.30,.42,.4);
+  pop('s1c',t,.62,.40,.3);
+  // gentle wobble of hand
+  const h=document.getElementById('s1c');if(t>1.02) h.style.transform=`rotate(${Math.sin((t-1.02)*9)*10}deg)`;
+  // shake on the big text
+  const b=document.getElementById('s1b');if(t>.72&&t<2) b.style.transform=`scale(${1+.025*Math.sin(t*8)})`;
+
+  // ---- S2
+  slideUp('s2a',t,T.s2+.15,.3);
+  pop('s2b',t,T.s2+.28,.4,.5);
+  slideUp('s2c',t,T.s2+.62,.35);
+  const b2=document.getElementById('s2b');if(t>T.s2+.7) b2.style.transform=`scale(${1+.02*Math.sin((t-T.s2)*7)})`;
+
+  // ---- S3
+  slideUp('s3a',t,T.flash+.05,.3);
+  pop('s3b',t,T.flash+.12,.38,.6);
+  pop('s3c',t,T.flash+.25,.45,.45);
+  pop('s3d',t,T.flash+.65,.35,.5);
+  const b3=document.getElementById('s3c');if(t>T.flash+.7) b3.style.transform=`scale(${1+.022*Math.sin((t-T.flash)*6)})`;
+
+  // ---- S4 steps (timed to original)
+  slideUp('s4t',t,T.s4+.02,.3);
+  slideX('s4_1',t,6.65,.32);
+  slideX('s4_2',t,7.25,.32);
+  slideX('s4_3',t,7.85,.32);
+  slideX('s4_4',t,8.62,.32);
+
+  // ---- S5 plans
+  slideUp('s5t',t,T.s5+.02,.3);
+  [1,2,3,4].forEach((n,i)=>slideX('s5_'+n,t,T.s5+.08+i*.12,.32,140));
+  slideUp('s5f',t,T.s5+.62,.3,40);
+  const hot=document.querySelector('#s5_2 .prow');hot.style.boxShadow=`0 0 ${30+16*Math.sin(t*5)}px rgba(125,255,47,${.35+.15*Math.sin(t*5)})`;
+
+  // ---- S6 end
+  pop('s6a',t,T.s6+.02,.42,.6);
+  slideUp('s6b',t,T.s6+.22,.32);
+  pop('s6c',t,T.s6+.42,.4,.5);
+  slideUp('s6d',t,T.s6+.68,.38,80);
+  slideUp('s6e',t,T.s6+.95,.3,30);
+  const b6=document.getElementById('s6d');if(t>T.s6+1.1) b6.style.transform=`scale(${1+.015*Math.sin((t-T.s6)*5)})`;
+}
+window.render=render;
+render(0);
+</script></body></html>
