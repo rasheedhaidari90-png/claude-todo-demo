@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts_local.css"><link rel="stylesheet" href="post_common.css">
+<style>
+.feat{position:absolute;top:960px;width:320px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.feat .ic{width:62px;height:62px}
+.feat .tx{font-size:34px;font-weight:700;line-height:1.25}
+.sep{position:absolute;top:962px;width:2px;height:160px;background:linear-gradient(180deg,transparent,rgba(125,255,47,.45),transparent)}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div>
+<div id="st"></div>
+<div class="abs" style="top:62px;flex-direction:column;gap:14px"><div class="logo" id="lg"></div><div class="tag" style="font-size:30px;margin-left:120px">WE DROP · YOU PLAY</div></div>
+<div class="abs" style="top:318px"><span style="font-size:150px;font-weight:900;line-height:1;letter-spacing:-2px">PS<span class="green">5</span> Rental</span></div>
+<div class="abs" style="top:530px;flex-direction:column;gap:18px"><span style="font-size:48px;font-weight:800">Delivered to your door in <span class="green">Muscat</span> <span class="emoji">🚚</span></span>
+  <span style="width:420px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#7dff2f,transparent);box-shadow:0 0 14px #7dff2f"></span></div>
+
+<!-- controller -->
+<div class="abs" style="top:618px">
+<svg width="500" height="340" viewBox="0 0 500 340" style="transform:rotate(-6deg);overflow:visible">
+ <defs><filter id="cg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e6e0"/></linearGradient></defs>
+ <path id="cp" d="M120 20 H380 Q440 20 458 80 L492 230 Q505 300 452 316 Q412 328 380 280 L350 236 Q340 222 322 222 H178 Q160 222 150 236 L120 280 Q88 328 48 316 Q-5 300 8 230 L42 80 Q60 20 120 20 Z" fill="#7dff2f" filter="url(#cg)" opacity=".75"/>
+ <path d="M120 20 H380 Q440 20 458 80 L492 230 Q505 300 452 316 Q412 328 380 280 L350 236 Q340 222 322 222 H178 Q160 222 150 236 L120 280 Q88 328 48 316 Q-5 300 8 230 L42 80 Q60 20 120 20 Z" fill="url(#body)" stroke="#7dff2f" stroke-width="14"/>
+ <g fill="#1d201c"><rect x="96" y="104" width="86" height="28" rx="6"/><rect x="125" y="75" width="28" height="86" rx="6"/>
+  <circle cx="360" cy="78" r="17"/><circle cx="394" cy="112" r="17"/><circle cx="326" cy="112" r="17"/><circle cx="360" cy="146" r="17"/></g>
+ <circle cx="196" cy="178" r="30" fill="#333832"/><circle cx="304" cy="178" r="30" fill="#333832"/>
+</svg></div>
+<div style="position:absolute;left:818px;top:690px;width:200px;height:196px;border-radius:26px;background:#7dff2f;transform:rotate(6deg);box-shadow:0 0 40px rgba(125,255,47,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#061006">
+  <span style="font-size:34px;font-weight:800;line-height:1">From</span><span class="num" style="font-size:96px;margin:2px 0">12</span><span style="font-size:34px;font-weight:800;line-height:1">OMR</span></div>
+
+<div class="feat" style="left:40px"><span class="ic" id="i1"></span><span class="tx">Clean console<br>+ 2 controllers</span></div>
+<div class="sep" style="left:379px"></div>
+<div class="feat" style="left:380px"><span class="ic" id="i2"></span><span class="tx">Fast delivery<br>in Muscat</span></div>
+<div class="sep" style="left:699px"></div>
+<div class="feat" style="left:720px"><span class="ic" id="i3"></span><span class="tx">Weekend, weekly<br>&amp; monthly</span></div>
+
+<div class="panel" style="position:absolute;left:60px;top:1150px;width:960px;height:130px;display:flex;align-items:center;justify-content:space-between;padding:0 44px">
+  <span style="font-size:32px;font-weight:700;color:#c7d0c3;line-height:1.2">Book on<br>WhatsApp</span>
+  <span style="display:flex;align-items:center;gap:20px"><span id="wa" style="width:56px;height:56px;display:block"></span><span class="num" style="font-size:68px">9197 8667</span></span>
+  <span class="num" style="font-size:32px;color:#7dff2f;font-weight:800">@rent2play.om</span></div>
+<script src="post_shared.js"></script>
+<script>
+document.getElementById('lg').innerHTML=logoHTML(120,'b');
+document.getElementById('i1').innerHTML=ICON.shield;document.getElementById('i2').innerHTML=ICON.truck;document.getElementById('i3').innerHTML=ICON.cal;
+document.getElementById('wa').innerHTML=WA;
+document.getElementById('st').innerHTML=streaks([{x:-40,y:330,l:300},{x:-30,y:370,l:220,t:1},{x:800,y:1330,l:400},{x:840,y:1350,l:260,t:1},{x:820,y:560,l:240,t:1}]);
+</script></body></html>

@@ -1,0 +1,20 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050806}
+body{font-family:'Poppins','Noto Color Emoji',sans-serif;color:#fff;-webkit-font-smoothing:antialiased;position:relative}
+.emoji{font-family:'Noto Color Emoji';font-weight:400;font-style:normal}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 70% 40% at 50% 45%, rgba(70,160,30,.22), transparent 70%),
+  radial-gradient(ellipse 80% 30% at 50% 105%, rgba(60,140,20,.30), transparent 70%),
+  radial-gradient(ellipse 50% 30% at 100% 0%, rgba(60,140,20,.16), transparent 70%),
+  linear-gradient(180deg,#07120a 0%,#030604 50%,#06120a 100%)}
+.grid{position:absolute;inset:0;opacity:.06;background-image:linear-gradient(rgba(140,255,80,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(140,255,80,.6) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 75% 55% at 50% 50%,#000 30%,transparent 85%)}
+.streak{position:absolute;height:4px;border-radius:4px;background:linear-gradient(90deg,rgba(120,255,40,0),#8bff3a 60%,#d8ff9a);box-shadow:0 0 16px #6bff1f,0 0 36px rgba(107,255,31,.5);transform-origin:left center}
+.streak.thin{height:2px;opacity:.5}
+.abs{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;text-align:center}
+.green{color:#7dff2f;text-shadow:0 0 26px rgba(125,255,47,.5)}
+.num{font-family:'Exo 2';font-style:italic;font-weight:900;line-height:1}
+.logo{display:flex;align-items:center;gap:16px}
+.logo .word{font-family:'Exo 2';font-style:italic;font-weight:900;letter-spacing:1px;line-height:1}
+.logo .word b{color:#7dff2f}
+.tag{font-family:'Exo 2';font-style:italic;font-weight:800;letter-spacing:8px;color:#b9c2b6}
+.panel{border-radius:28px;border:2.5px solid rgba(125,255,47,.55);background:linear-gradient(180deg,rgba(18,30,16,.9),rgba(8,14,8,.9));box-shadow:0 0 30px rgba(125,255,47,.22)}

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts_local.css"><link rel="stylesheet" href="post_common.css">
+<style>
+.card{position:absolute;width:464px;height:250px;padding:34px 40px 0 40px}
+.card .h{display:flex;align-items:center;gap:16px;font-size:50px;font-weight:800;line-height:1}
+.card .h svg{width:44px;height:44px;flex:none}
+.card .d{font-size:30px;font-weight:600;color:#aab5a6;margin-top:16px}
+.card .p{position:absolute;right:40px;bottom:22px;display:flex;align-items:baseline;gap:12px}
+.card .p .num{font-size:96px;color:#7dff2f;text-shadow:0 0 26px rgba(125,255,47,.5)}
+.card .p .cur{font-size:38px;font-weight:800}
+.card.hot{border-color:#7dff2f;box-shadow:0 0 44px rgba(125,255,47,.42),inset 0 0 30px rgba(125,255,47,.06)}
+.badge{position:absolute;top:-24px;right:30px;background:#7dff2f;color:#061006;font-size:27px;font-weight:800;border-radius:40px;padding:7px 22px;box-shadow:0 0 24px rgba(125,255,47,.6)}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div>
+<div id="st"></div>
+<div class="abs" style="top:58px"><div class="logo" id="lg"></div></div>
+<div class="abs" style="top:236px"><span style="font-size:96px;font-weight:900;line-height:1.1">Pick your <span class="green">plan</span> <span class="emoji">🎮</span></span></div>
+<div class="abs" style="top:368px"><span style="font-size:36px;font-weight:600;color:#c7d0c3">PS5 delivered to your door in Muscat</span></div>
+
+<div class="card panel" style="left:60px;top:442px">
+  <div class="h"><span id="c1"></span>Half week</div><div class="d">Sun – Wed</div>
+  <div class="p"><span class="num">12</span><span class="cur">OMR</span></div></div>
+<div class="card panel hot" style="left:556px;top:442px">
+  <div class="badge">Most popular <span class="emoji">🔥</span></div>
+  <div class="h"><span id="c2"></span>Weekend</div><div class="d">Thu – Sat</div>
+  <div class="p"><span class="num">15</span><span class="cur">OMR</span></div></div>
+<div class="card panel" style="left:60px;top:722px">
+  <div class="h"><span id="c3"></span>Week</div><div class="d">7 days</div>
+  <div class="p"><span class="num">20</span><span class="cur">OMR</span></div></div>
+<div class="card panel" style="left:556px;top:722px">
+  <div class="h"><span id="c4"></span>Month</div><div class="d">30 days</div>
+  <div class="p"><span class="num">55</span><span class="cur">OMR</span></div></div>
+
+<div class="abs" style="top:1008px"><span style="font-size:34px;font-weight:700">Clean console <span style="color:#7dff2f">•</span> 2 controllers <span style="color:#7dff2f">•</span> Delivery &amp; pickup</span></div>
+<div class="abs" style="top:1074px"><div class="panel" style="width:860px;height:116px;white-space:nowrap;border-radius:60px;border-color:#7dff2f;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:0 0 40px rgba(125,255,47,.38)">
+  <span style="width:62px;height:62px;border-radius:16px;background:#7dff2f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(125,255,47,.6)"><span id="tg" style="width:38px;height:38px;display:block"></span></span>
+  <span style="font-size:38px;font-weight:800">Opening offer: Weekend for <span class="green">12 OMR!</span></span></div></div>
+<div class="abs" style="top:1226px;gap:24px"><span style="font-size:36px;font-weight:600;color:#c7d0c3">Book on WhatsApp</span><span id="wa" style="width:58px;height:58px;display:block"></span><span class="num" style="font-size:70px">9197 8667</span></div>
+<script src="post_shared.js"></script>
+<script>
+document.getElementById('lg').innerHTML=logoHTML(78,'a');
+['c1','c2','c3','c4'].forEach(i=>document.getElementById(i).innerHTML=ICON.cal);
+document.querySelectorAll('.card .h svg').forEach(s=>{s.setAttribute('width',44);s.setAttribute('height',44)});
+document.getElementById('tg').innerHTML=ICON.tagi;document.getElementById('wa').innerHTML=WA;
+document.getElementById('st').innerHTML=streaks([{x:780,y:330,l:420},{x:830,y:360,l:300,t:1},{x:-60,y:1330,l:360},{x:-40,y:1350,l:240,t:1}]);
+</script></body></html>
